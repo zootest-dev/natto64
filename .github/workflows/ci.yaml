@@ -9,26 +9,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Install Rust stable toolchain
-        run: rustup toolchain install stable --profile minimal --component rustfmt
+      - name: Install Rust 1.101.0 toolchain
+        run: rustup toolchain install 1.101.0 --profile minimal --component rustfmt
       - name: Check formatting
-        run: cargo +stable fmt --all --check
-      - name: Install stable toolchain
-        run: rustup toolchain install stable --profile minimal
+        run: cargo +1.101.0 fmt --all --check
       - name: Test userspace crates
-        run: cargo +stable test -p natto64-xlat -p natto64-abi -p natto64
+        run: cargo +1.101.0 test -p natto64-xlat -p natto64-abi -p natto64
       - name: Test OpenTelemetry metrics example
-        run: cargo +stable test -p natto64-opentelemetry-example
+        run: cargo +1.101.0 test -p natto64-opentelemetry-example
   build-example:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Install Rust stable toolchain
-        run: rustup toolchain install stable --profile minimal
+      - name: Install Rust 1.101.0 toolchain
+        run: rustup toolchain install 1.101.0 --profile minimal
       - name: Build simple example
-        run: cargo +stable build -p natto64-example
+        run: cargo +1.101.0 build -p natto64-example
       - name: Build OpenTelemetry metrics example
-        run: cargo +stable build -p natto64-opentelemetry-example
+        run: cargo +1.101.0 build -p natto64-opentelemetry-example
   build-ebpf:
     runs-on: ubuntu-latest
     steps:
